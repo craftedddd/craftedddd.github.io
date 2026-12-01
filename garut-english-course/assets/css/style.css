@@ -303,20 +303,10 @@ svg { flex-shrink: 0; }
 .socials svg { width: 24px; height: 24px; }
 .copyright { font-size: 16px; line-height: 24px; }
 
-/* Floating WhatsApp: pill on desktop/tablet, round icon on mobile */
-.fab-wa {
-  position: fixed; right: 32px; bottom: calc(32px + env(safe-area-inset-bottom)); z-index: 40;
-  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 20px;
-  border-radius: 14px; background: rgba(255, 255, 255, .82); border: 2px solid #fff;
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  box-shadow: 0 12px 32px rgba(0, 43, 110, .18);
-  font-size: 18px; line-height: 24px; font-weight: 500; color: #000;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.fab-wa:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0, 43, 110, .24); }
+/* Floating WhatsApp: mobile only */
+.fab-wa { display: none; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; width: 56px; height: 56px; border-radius: 50%; box-shadow: 0 10px 24px rgba(23, 175, 56, .35); }
+.fab-wa img { width: 56px; height: 56px; }
 .fab-wa:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.fab-wa-logo { width: 32px; height: 32px; }
-.fab-wa-circle { display: none; width: 56px; height: 56px; }
 
 /* ---------- About ---------- */
 .about-hero { position: relative; padding: 80px 0 80px; text-align: center; overflow: hidden; }
@@ -567,9 +557,7 @@ svg { flex-shrink: 0; }
   .footer-col { width: auto; font-size: 14px; }
   .footer-col.col-social { grid-column: 1; grid-row: 2; }
   .copyright { font-size: 14px; }
-  .fab-wa { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 0; gap: 0; border: 0; border-radius: 50%; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 24px rgba(23, 175, 56, .35); }
-  .fab-wa-text, .fab-wa-logo { display: none; }
-  .fab-wa-circle { display: block; }
+  .fab-wa { display: block; }
   .about-hero { padding: 40px 0 60px; }
   .about-hero .swirl-l, .about-hero .swirl-r { width: 420px; opacity: .8; }
   .about-hero .swirl-r { right: -120px; }
