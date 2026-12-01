@@ -160,15 +160,6 @@ svg { flex-shrink: 0; }
   border: 1px solid rgba(255, 255, 255, .5);
 }
 .hero-classroom span { color: #fffbe6; font-size: 20px; line-height: 26px; font-weight: 500; }
-.wa-pill {
-  position: absolute; right: 2px; bottom: 6px; display: flex; align-items: center; gap: 12px; padding: 12px 20px;
-  border-radius: 12px; background: rgba(14, 71, 161, .1); border: 2px solid rgba(255, 255, 255, .75);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: 20px; line-height: 26px; font-weight: 500; color: #000;
-  transition: transform .2s ease;
-}
-.wa-pill:hover { transform: translateY(-2px); }
-.wa-pill img { width: 32px; height: 32px; }
-
 /* ---------- Section headings ---------- */
 .eyebrow-title { font-size: 20px; line-height: 26px; font-weight: 400; }
 .eyebrow-title b { font-weight: 600; color: var(--blue); }
@@ -312,8 +303,20 @@ svg { flex-shrink: 0; }
 .socials svg { width: 24px; height: 24px; }
 .copyright { font-size: 16px; line-height: 24px; }
 
-.fab-wa { display: none; position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff; place-items: center; box-shadow: 0 10px 24px rgba(23, 184, 87, .35); }
-.fab-wa svg { width: 28px; height: 28px; }
+/* Floating WhatsApp: pill on desktop/tablet, round icon on mobile */
+.fab-wa {
+  position: fixed; right: 32px; bottom: calc(32px + env(safe-area-inset-bottom)); z-index: 40;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 20px;
+  border-radius: 14px; background: rgba(255, 255, 255, .82); border: 2px solid #fff;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 43, 110, .18);
+  font-size: 18px; line-height: 24px; font-weight: 500; color: #000;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fab-wa:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0, 43, 110, .24); }
+.fab-wa:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.fab-wa-logo { width: 32px; height: 32px; }
+.fab-wa-circle { display: none; width: 56px; height: 56px; }
 
 /* ---------- About ---------- */
 .about-hero { position: relative; padding: 80px 0 80px; text-align: center; overflow: hidden; }
@@ -498,7 +501,7 @@ svg { flex-shrink: 0; }
   .hero-photo.girl { order: 1; height: auto; aspect-ratio: 171 / 214; }
   .hero-photo-wrap { order: 2; }
   .hero-photo.boy { height: auto; aspect-ratio: 171 / 214; }
-  .hero-classroom, .wa-pill { display: none; }
+  .hero-classroom { display: none; }
   .hero-card { order: 3; padding: 20px; gap: 16px; }
   .hero-card.green { order: 4; }
   .hero-card p { font-size: 15px; line-height: 24px; letter-spacing: .04em; }
@@ -564,7 +567,9 @@ svg { flex-shrink: 0; }
   .footer-col { width: auto; font-size: 14px; }
   .footer-col.col-social { grid-column: 1; grid-row: 2; }
   .copyright { font-size: 14px; }
-  .fab-wa { display: grid; }
+  .fab-wa { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); padding: 0; gap: 0; border: 0; border-radius: 50%; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 10px 24px rgba(23, 175, 56, .35); }
+  .fab-wa-text, .fab-wa-logo { display: none; }
+  .fab-wa-circle { display: block; }
   .about-hero { padding: 40px 0 60px; }
   .about-hero .swirl-l, .about-hero .swirl-r { width: 420px; opacity: .8; }
   .about-hero .swirl-r { right: -120px; }
