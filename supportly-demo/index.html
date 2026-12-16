@@ -7,6 +7,11 @@
     <meta name="theme-color" content="#0F766E" />
     <link rel="icon" type="image/png" href="/brand/voyara.png" />
     <title>Supportly Demo</title>
+    <script>
+      // GitHub Pages serves this folder as raw source, which cannot run.
+      // Send visitors there to the built demo on Vercel instead.
+      if (location.hostname.endsWith('github.io')) location.replace('https://supportly-demo-delta.vercel.app/')
+    </script>
   </head>
   <body>
     <div id="root"></div>
